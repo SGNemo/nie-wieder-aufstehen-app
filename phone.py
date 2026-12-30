@@ -317,14 +317,14 @@ if kind == 'google':
 sent = p.js("nwaApp.mail('nobody@example.com', 'Test & more', 'One\\ntwo')"); left = any((time.sleep(2), not front())[1] for _ in range(20))  # a mail app can take its time to open here
 check('feedback opens a mail app, or says there is none', sent is left, f'{sent} {left}'); small('mail'); adb('shell', 'am', 'start', '-n', APP + '/app.nwa.MainActivity'); time.sleep(3)
 if [int(x) for x in re.findall(r'\d+', p.js('nwaApp.state.version'))] >= [0, 17]:  # phone 6 draws up to five games at once since 0.17
-    frames = '''new Promise(r => { const a = []; let t = performance.now(); requestAnimationFrame(function f(n) { a.push(n - t); t = n; if (a.length < 90 && performance.now() - a.start < 20000) requestAnimationFrame(f); else { a.shift(); a.sort((x, y) => x - y); r([a.length, Math.round(a[a.length >> 1]), Math.round(a[a.length * 19 / 20 | 0]), zone.game?.phase]); } }); a.start = performance.now(); })'''
+    frames = '''new Promise(r => { const a = []; let t = performance.now(); requestAnimationFrame(function f(n) { a.push(n - t); t = n; if (a.length < 90 && performance.now() - a.start < 10000) requestAnimationFrame(f); else { a.shift(); a.sort((x, y) => x - y); r([a.length, Math.round(a[a.length >> 1]), Math.round(a[a.length * 19 / 20 | 0]), zone.game?.phase]); } }); a.start = performance.now(); })'''
     print('info frames on the first phone (count, median ms, slowest 5% ms, phase):', p.js("zone.go('home'); zone.go('play'); 0") or '', p.js(frames), flush=True)
     p.js("zone.go('home'); zone.S.won = true; zone.toPhone(6); zoneNew.old(.6, 1); 0"); time.sleep(2)  # old() gives the older phones some progress, their games are the dreams
     if p.js("!!document.querySelector('[data-do=wake]')"): tap(p, '[data-do=wake]'); time.sleep(2)
     p.js("Object.assign(zone.S, { up: { pay: 9, win3: 1, win4: 1, win5: 1, lives: 3 }, rounds: 9, root: true, seen: new Proxy({}, { get: (o, k) => k === 'mile' ? 9 : 1 }) }); zone.go('home'); 0"); time.sleep(1)
     tap(p, '.grid [data-app=play]'); p.js('zone.turn(0); zone.game.w.bossAt = 1e9; zone.game.w.need = 1e9; 0'); time.sleep(3)
     shot('9_dream'); small('dream')
-    games = p.js('zoneNew.dream().at.length'); seen = p.js(frames); shot('9_dream_later')
+    games = p.js('zoneNew.dream().at.length'); seen = p.js(frames); shot('9_dream_later'); small('later')
     print('info phone 6: games on screen', games, 'frames (count, median ms, slowest 5% ms, phase):', seen, flush=True)
     check('a round on phone 6 runs with several games', p.js('zone.view') == 'play' and games >= 2 and seen[0] >= 10, f'{games} {seen}')
 log = adb('logcat', '-d', '-b', 'crash'); check('no crash', 'FATAL' not in log, log[-3000:] if 'FATAL' in log else '')
