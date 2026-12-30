@@ -1,0 +1,33 @@
+name: Phone
+on: { push: { branches: ['claude/test'] } }
+concurrency: { group: phone, cancel-in-progress: true }
+permissions: { contents: read }
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, gpu: swangle_indirect, run: "nie-wieder-aufstehen.apk shots old08.apk --ads" }
+          - { api: 36, gpu: lavapipe, run: "nie-wieder-aufstehen.apk shots old05.apk" }
+          - { api: 34, gpu: swangle_indirect, run: "self.apk shots allowed --self" }
+          - { api: 36, gpu: lavapipe, run: "self.apk shots asked --self" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          cores: 2
+          ram-size: 3072M
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: python3 phone.py ${{ matrix.run }}
