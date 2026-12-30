@@ -316,6 +316,17 @@ if kind == 'google':
     else: print('info no test video came')
 sent = p.js("nwaApp.mail('nobody@example.com', 'Test & more', 'One\\ntwo')"); left = any((time.sleep(2), not front())[1] for _ in range(20))  # a mail app can take its time to open here
 check('feedback opens a mail app, or says there is none', sent is left, f'{sent} {left}'); small('mail'); adb('shell', 'am', 'start', '-n', APP + '/app.nwa.MainActivity'); time.sleep(3)
+if [int(x) for x in re.findall(r'\d+', p.js('nwaApp.state.version'))] >= [0, 17]:  # phone 6 draws up to five games at once since 0.17
+    frames = '''new Promise(r => { const a = []; let t = performance.now(); requestAnimationFrame(function f(n) { a.push(n - t); t = n; if (a.length < 90 && performance.now() - a.start < 20000) requestAnimationFrame(f); else { a.shift(); a.sort((x, y) => x - y); r([a.length, Math.round(a[a.length >> 1]), Math.round(a[a.length * 19 / 20 | 0]), zone.game?.phase]); } }); a.start = performance.now(); })'''
+    print('info frames on the first phone (count, median ms, slowest 5% ms, phase):', p.js("zone.go('home'); zone.go('play'); 0") or '', p.js(frames), flush=True)
+    p.js("zone.go('home'); zone.S.won = true; zone.toPhone(6); 0"); time.sleep(2)
+    if p.js("!!document.querySelector('[data-do=wake]')"): tap(p, '[data-do=wake]'); time.sleep(2)
+    p.js("for (const u of zone.Z.ups) zone.S.up[u.id] = u.max > 50 ? 9 : u.max; zone.S.map = 3; zone.go('home'); zone.go('play'); 0"); time.sleep(2)
+    if p.js("!!document.querySelector('[data-do=wake]') && zone.game?.phase !== 'run'"): tap(p, '[data-do=wake]'); time.sleep(2)
+    shot('9_dream'); small('dream')
+    games = p.js('zoneNew.twin().boxes.length'); seen = p.js(frames); shot('9_dream_later')
+    print('info phone 6: games on screen', games, 'frames (count, median ms, slowest 5% ms, phase):', seen, flush=True)
+    check('a round on phone 6 runs with several games', p.js('zone.view') == 'play' and games >= 2 and seen[0] >= 10, f'{games} {seen}')
 log = adb('logcat', '-d', '-b', 'crash'); check('no crash', 'FATAL' not in log, log[-3000:] if 'FATAL' in log else '')
 print('\n'.join(l for l in adb('logcat', '-d').splitlines() if 'chromium' in l and 'CONSOLE' in l)[-2000:])
 print('info app log:\n' + adb('shell', 'logcat -d | grep -E " nwa |Process com.example.nieauf|Killing .*(nieauf|webview)|sandboxed|cr_Child|lowmemorykiller|GPU process|Fatal signal|DEBUG" | cut -c1-220 | tail -45'))
