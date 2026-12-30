@@ -1,8 +1,185 @@
 {
- "code": 8,
- "version": "0.8",
- "file": "nie-wieder-aufstehen-0.8.apk",
- "bytes": 3154579,
- "sha256": "b601d1660dff0e2325d62654ab545f1ee1ded96715dead09a8ce328ffa0babc3",
- "news": null
+ "code": 9,
+ "version": "0.9",
+ "file": "nie-wieder-aufstehen-0.9.apk",
+ "bytes": 5796630,
+ "sha256": "c8cbbe84e22776b14aadbb8536347c137eb72f2a791fc5e5afa74bca28c467a4",
+ "news": [
+  {
+   "v": "0.9",
+   "items": [
+    [
+     "Alle Texte neu geschrieben, auf Deutsch und auf Englisch.",
+     "All texts rewritten, in German and in English."
+    ],
+    [
+     "Aufgeräumt: Im Laden stehen offene Ausbauten oben und fertige unten. Die Extras sind nach Themen sortiert.",
+     "Tidied up: the shop lists open upgrades first and finished ones below. The extras are sorted by topic."
+    ],
+    [
+     "2002: Keine Klingelton-Musik mehr beim Spielen. Die kommt nur noch ab und zu mit einer SMS.",
+     "2002: No more ringtone music while you play. You only hear it now and then, with a text."
+    ],
+    [
+     "Leise Musik auf dem Startbildschirm, im Laden und beim Wurm. Ausschalten in den Extras, bewerten unter „Feedback“.",
+     "Quiet music on the home screen, in the shop and while you play the worm. Turn it off in the extras, rate it under \"Feedback\"."
+    ],
+    [
+     "Updates kommen jetzt direkt im Spiel: der Knopf ganz oben in den Extras. Dein Spielstand bleibt.",
+     "You can update right inside the game now: the button at the top of the extras. You keep your save."
+    ],
+    [
+     "2006: Zwei Märsche mehr in der Musik.",
+     "2006: Two more marches in the music."
+    ],
+    [
+     "2016: Jede Runde läuft jetzt ein anderes bekanntes Stück, 17 insgesamt. Darunter „Für Elise“, „The Entertainer“, der „Einzug der Gladiatoren“ und „La Cucaracha“.",
+     "2016: Every round now plays a different famous tune, 17 in all. Among them \"Für Elise\", \"The Entertainer\", \"Entrance of the Gladiators\" and \"La Cucaracha\"."
+    ],
+    [
+     "2016: Nach der Runde kannst du sagen, ob du das Lied magst. Was du nicht magst, kommt seltener. Deine Stimmen stehen in der Feedback-Mail, wenn du eine schreibst.",
+     "2016: After a round you can say if you like the song. The ones you don’t like come up less often. Your votes are listed in the feedback email, if you write one."
+    ],
+    [
+     "2016: Das Klavier klingt weicher. Klavier, Streicher und Trommeln sind jetzt echte Aufnahmen. Und zu jedem Stück spielt die ganze Begleitung mit.",
+     "2016: The piano sounds softer. Piano, strings and drums are real recordings now. And every tune comes with its full accompaniment."
+    ],
+    [
+     "2010: Die Termine werden langsamer kleiner. Und es liegen jetzt Magnete herum, die eine Weile alle Uhren anziehen. Aus dem klebrigen Pyjama wird ein stärkerer Magnet.",
+     "2010: Meetings shrink more slowly. There are also magnets lying around now that pull in every clock for a while. Your clingy pajamas have become a stronger magnet."
+    ]
+   ]
+  },
+  {
+   "v": "0.8",
+   "items": [
+    [
+     "Alles, was du kaufst, wirkt für immer: Jeder Ausbau bringt Lohn auf allen Handys, und die Apps der alten Handys verdienen weiter.",
+     "Everything you buy counts forever: every upgrade adds pay on all phones, and the apps on your old phones keep earning."
+    ],
+    [
+     "Das nächste Handy kannst du auch von einem alten aus abbezahlen, in zehn Raten.",
+     "You can pay off the next phone from an old one, too, in ten payments."
+    ],
+    [
+     "Neue App „Handys“: Handy wechseln und sehen, was jedes bringt und was zum nächsten fehlt.",
+     "New app \"Phones\": switch phones, see what each one adds and what’s missing for the next."
+    ],
+    [
+     "2002 und 2006: leise Klingelton-Musik beim Spielen.",
+     "2002 and 2006: quiet ringtone music while you play."
+    ],
+    [
+     "2016: Doppelte Kacheln lösen nicht mehr die darüber aus. Die Töne sitzen im Takt.",
+     "2016: Double tiles no longer set off the one above. The notes are on the beat."
+    ],
+    [
+     "Aufwerten ist auf dem Handy von 2006 billiger.",
+     "Refurbishing the 2006 phone is cheaper."
+    ]
+   ]
+  },
+  {
+   "v": "0.7",
+   "items": [
+    [
+     "Neue Handys sind erst mal gesperrt. Du kannst sie für wenig Geld rooten. Angefangene Handys sind schon gerootet.",
+     "New phones start out locked. Rooting them is cheap. Phones you had already started are rooted."
+    ],
+    [
+     "Neue App „Faulpatch“: Ausbauten, die das Spiel verändern, zum Beispiel das Loch in der Wand.",
+     "New app \"LazyPatch\": upgrades that change the game, like the hole in the wall."
+    ],
+    [
+     "Nach so einem Ausbau steht oben am Handy, was jetzt anders ist.",
+     "After one of those, a message at the top tells you what changed."
+    ],
+    [
+     "Zweite Seite auf dem Startbildschirm. Wisch nach links.",
+     "There’s a second page on the home screen. Swipe left."
+    ],
+    [
+     "2010 bis 2031: Neu im Faulpatch sind zum Beispiel weniger Schwerkraft, Rückgängig und eine Kopie vom Zwilling.",
+     "2010 to 2031: New in LazyPatch: less gravity, undo and a copy of the twin, among others."
+    ],
+    [
+     "2002: Postregen. 2006: ein Locher am Schläger. Und auf beiden eine Gehaltserhöhung.",
+     "2002: a mail shower. 2006: a hole punch on your paddle. And a pay raise on both."
+    ]
+   ]
+  },
+  {
+   "v": "0.6",
+   "items": [
+    [
+     "Dein Spielstand bleibt. Ein angefangenes Handy behält auch seinen alten Preis.",
+     "Your save stays. A phone you had already started keeps its old price, too."
+    ],
+    [
+     "Alte Handys kannst du jederzeit wieder in die Hand nehmen und aufwerten, bis zu fünfmal.",
+     "You can pick up your old phones again any time and refurbish them, up to five times."
+    ],
+    [
+     "Es dauert länger, bis der Wecker aus ist. Dafür gibt es mehr Ausbauten und Aufgaben.",
+     "It takes longer to get rid of the alarm. In return there are more upgrades and tasks."
+    ],
+    [
+     "Fürs nächste Handy brauchst du nur noch Geld. Wer 2006 im Finanzamt festhing, kommt weiter.",
+     "All you need for the next phone is money. If you were stuck in the tax office in 2006, you can move on now."
+    ],
+    [
+     "2002: Wisch den Wurm in die Richtung, in die er soll, auch unten auf den Tasten. OK ist kleiner, die Pfeile sind größer.",
+     "2002: Swipe the way you want the worm to go, even down on the keys. OK is smaller, the arrows are bigger."
+    ],
+    [
+     "2006: Halt links oder rechts auf den Bildschirm, oder die Tasten 1 4 7 und 3 6 9, dann läuft der Schläger dorthin.",
+     "2006: Hold the left or right side of the screen, or the keys 1 4 7 and 3 6 9, and the paddle moves that way."
+    ],
+    [
+     "2006: Der Boss hat in jeder Runde wieder volle Lebenspunkte. Sehr lange Runden werden immer schneller.",
+     "2006: The boss is back at full health every round. Very long rounds keep getting faster."
+    ],
+    [
+     "2010 bis 2031: Fünf neue Orte und zwölf neue Ausbauten. 2016 kannst du über die Kacheln wischen, 2026 holst du mit einem Wisch neue Termine.",
+     "2010 to 2031: Five new places and twelve new upgrades. In 2016 you can swipe across the tiles, and in 2026 one swipe gets you new meetings."
+    ],
+    [
+     "Deine Apps verdienen auch weiter, wenn das Spiel länger zu ist. Mit jeder Stunde etwas weniger.",
+     "Your apps keep earning while the game is closed for longer. A bit less with every hour."
+    ],
+    [
+     "2002 und 2006: Du bekommst Werbe-SMS.",
+     "2002 and 2006: You now get spam texts."
+    ],
+    [
+     "Oben steht die echte Uhrzeit.",
+     "The clock at the top shows the real time."
+    ],
+    [
+     "Vor dem Wechsel aufs nächste Handy fragt das Spiel nach.",
+     "The game asks before it moves you on to the next phone."
+    ],
+    [
+     "2010: Sprünge und Abstände passen jetzt zusammen, du schaffst etwa zwei Etagen pro Sprung.",
+     "2010: Jumps and gaps now fit together, about two floors per jump."
+    ],
+    [
+     "Spielen zahlt auf allen Handys viel mehr als Zusehen. 2006 steigt der Lohn mit jeder leeren Wand.",
+     "Playing pays much more than watching, on every phone. In 2006 the pay goes up with every wall you clear."
+    ],
+    [
+     "In den Extras kannst du Feedback schreiben.",
+     "You can send feedback from the extras."
+    ],
+    [
+     "Viele Texte sind klarer.",
+     "Clearer wording in many places."
+    ],
+    [
+     "Am Ende einer Runde ist nichts mehr abgeschnitten.",
+     "Nothing is cut off at the end of a round anymore."
+    ]
+   ]
+  }
+ ]
 }
