@@ -1,10 +1,31 @@
 {
- "code": 15,
- "version": "0.15",
- "file": "nie-wieder-aufstehen-0.15.apk",
- "bytes": 6766191,
- "sha256": "3b955fd8df54b8d516e7f6823e636594c731592302d4f38f9e08f84205b81e00",
+ "code": 16,
+ "version": "0.16",
+ "file": "nie-wieder-aufstehen-0.16.apk",
+ "bytes": 6814543,
+ "sha256": "98bfb0477e0ff259df7450156352bad8edc5ab9e0bfbf484453a8ea9a6797684",
  "news": [
+  {
+   "v": "0.16",
+   "items": [
+    [
+     "Jedes Handy hält jetzt viel länger. Dafür bekommt es Systemupdates mit neuen Ausbauten, die das Spiel verändern.",
+     "Every phone lasts much longer now. In return it gets system updates with new upgrades that change the game."
+    ],
+    [
+     "Jeder Stern beim Aufwerten bringt einen neuen Effekt ins Spiel. Welchen, steht vorher da. Für deine alten Sterne bekommst du die Effekte auch.",
+     "Every refurbishing star now adds a new effect to the game. You can see which one before you buy. Stars you already have get their effects, too."
+    ],
+    [
+     "Mutproben von Ben, unter „Aufgaben“: eine Runde mit eigener Regel, dafür Medaillen und dauerhaft mehr Lohn auf allen Handys.",
+     "Ben’s dares, on the tasks page: one round with its own rule, for medals and more pay on all phones, for good."
+    ],
+    [
+     "Die nächsten Handys kosten mehr. Auf einem Handy, das du schon angefangen hast, bleibt der Preis fürs nächste, wie er war.",
+     "The next phones cost more. On a phone you already started, the price of the next one stays what it was."
+    ]
+   ]
+  },
   {
    "v": "0.14",
    "items": [
