@@ -238,11 +238,12 @@ if OLD:  # the friend's case: a save from the older app, then the new one straig
     check('it is the new app', p.js('nwaApp.state.version') != version, version + ' then ' + p.js('nwaApp.state.version'))
     new = p.js('zone.META'); open(f'{OUT}/save_new.json', 'w').write(json.dumps(new))
     lost = [f'phone {k}: {f} was {v}, is {new["phones"].get(k, {}).get(f)}' for k, one in old['phones'].items() for f, v in one.items()
-            if f in (('cash',) if 'cash' in old else ()) + ('rounds', 'won', 'up', 'idle', 'done', 'best') and not kept(v, new['phones'].get(k, {}).get(f))]
-    # since 0.13 all phones share one account: the first start adds their money up
+            if f in ('rounds', 'won', 'up', 'idle', 'done', 'best') and not kept(v, new['phones'].get(k, {}).get(f))]
+    # since 0.13 all phones share one account, and what a phone calls cash is only that account in the phone's own units
+    # (the units changed in 0.14), so money is compared on the account
     had = old.get('cash', sum(one.get('cash', 0) for one in old['phones'].values()))
     now = p.js('zone.META.cash')
-    if now is not None and now < had - .01: lost.append(f'account: had {had}, has {now}')
+    if now is None or now < had - .01: lost.append(f'account: had {had}, has {now}')
     check('the save is complete after the update', not lost and new['phone'] == old['phone'] and new['started'], str(lost))
     small('news'); check('the patch notes open', p.js('zone.view') == 'news', p.js('zone.view'))
     first = p.js("(zone.META.phones[2].root === true) + ' ' + zone.canStop(zone.S)")
