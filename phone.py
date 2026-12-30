@@ -242,7 +242,7 @@ if OLD:  # the friend's case: a save from the older app, then the new one straig
     check('the save is complete after the update', not lost and new['phone'] == old['phone'] and new['started'], str(lost))
     small('news'); check('the patch notes open', p.js('zone.view') == 'news', p.js('zone.view'))
     first = p.js("(zone.META.phones[2].root === true) + ' ' + zone.canStop(zone.S)")
-    if version < '0.7': check('phones from before the patcher count as rooted, who was stuck can go on', first == 'true true', first)
+    if [int(x) for x in re.findall(r'\d+', version)] < [0, 7]: check('phones from before the patcher count as rooted, who was stuck can go on', first == 'true true', first)
     else: check('root and price are as before', first == could, could + ' then ' + first)
     adb('shell', 'am', 'force-stop', APP); time.sleep(12)
     check('the page\'s own storage is gone', 'app_webview' not in adb('shell', f'run-as {APP} rm -rf app_webview; run-as {APP} ls'))

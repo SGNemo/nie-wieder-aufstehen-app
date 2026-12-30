@@ -1,10 +1,35 @@
 {
- "code": 9,
- "version": "0.9",
- "file": "nie-wieder-aufstehen-0.9.apk",
- "bytes": 5796630,
- "sha256": "c8cbbe84e22776b14aadbb8536347c137eb72f2a791fc5e5afa74bca28c467a4",
+ "code": 10,
+ "version": "0.10",
+ "file": "nie-wieder-aufstehen-0.10.apk",
+ "bytes": 5921735,
+ "sha256": "58d74128aaf8ebc5a1d98947469bad36490a90889c01543fb50b7940625177fe",
  "news": [
+  {
+   "v": "0.10",
+   "items": [
+    [
+     "2031: aufgeräumt. Die Apps haben feste Plätze, der Rest liegt auf Seite 2.",
+     "2031: tidied up. The apps have fixed spots, the rest is on page 2."
+    ],
+    [
+     "2026: Der Falz in der Mitte stört nicht mehr.",
+     "2026: The crease down the middle no longer gets in the way."
+    ],
+    [
+     "2010: Der Laden sieht bei „Fertig“ nicht mehr abgeschnitten aus.",
+     "2010: The shop no longer looks cut off at \"Done\"."
+    ],
+    [
+     "2031: Bei der Laune „Ehrgeizig“ stand der falsche Text.",
+     "2031: The mood \"Ambitious\" had the wrong text."
+    ],
+    [
+     "Frau Kessler und Ben haben jetzt Gesichter. Wer das Ende kennt, sollte Frau Kessler auf Opas Telefon anrufen.",
+     "Ms. Kessler and Ben have faces now. If you’ve seen the ending, try calling Ms. Kessler on Grandpa’s phone."
+    ]
+   ]
+  },
   {
    "v": "0.9",
    "items": [
