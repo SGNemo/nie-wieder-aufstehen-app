@@ -305,8 +305,8 @@ if kind == 'google':
         open_still = shown()
         print('info test video, still open after the back key:', open_still, '| answer:', p.js('String(window.seen)'), '| closed early:', p.js('nwaApp.state.closedEarly'))
     else: print('info no test video came')
-sent = p.js("nwaApp.mail('nobody@example.com', 'Test & more', 'One\\ntwo')"); time.sleep(4)
-check('feedback opens a mail app, or says there is none', sent in (True, False) and sent != front(), str(sent)); small('mail'); adb('shell', 'am', 'start', '-n', APP + '/app.nwa.MainActivity'); time.sleep(3)
+sent = p.js("nwaApp.mail('nobody@example.com', 'Test & more', 'One\\ntwo')"); left = any((time.sleep(2), not front())[1] for _ in range(20))  # a mail app can take its time to open here
+check('feedback opens a mail app, or says there is none', sent is left, f'{sent} {left}'); small('mail'); adb('shell', 'am', 'start', '-n', APP + '/app.nwa.MainActivity'); time.sleep(3)
 log = adb('logcat', '-d', '-b', 'crash'); check('no crash', 'FATAL' not in log, log[-3000:] if 'FATAL' in log else '')
 print('\n'.join(l for l in adb('logcat', '-d').splitlines() if 'chromium' in l and 'CONSOLE' in l)[-2000:])
 print('info app log:\n' + adb('shell', 'logcat -d | grep -E " nwa |Process com.example.nieauf|Killing .*(nieauf|webview)|sandboxed|cr_Child|lowmemorykiller|GPU process|Fatal signal|DEBUG" | cut -c1-220 | tail -45'))
