@@ -1,10 +1,27 @@
 {
- "code": 13,
- "version": "0.13",
- "file": "nie-wieder-aufstehen-0.13.apk",
- "bytes": 6764383,
- "sha256": "4cdca81fd92db30c647d19da6d17e82fe6d2cfd1dfb9fd9dff26cde7bfcd274a",
+ "code": 14,
+ "version": "0.14",
+ "file": "nie-wieder-aufstehen-0.14.apk",
+ "bytes": 6765295,
+ "sha256": "120b1a34712d6d8df4ed4eccf8af879e806395f2830d3f27912189966bd363b0",
  "news": [
+  {
+   "v": "0.14",
+   "items": [
+    [
+     "Aufwerten alter Handys hat jetzt einen festen Preis. Er steigt nur noch, wenn du wirklich aufwertest.",
+     "Refurbishing an old phone now has a fixed price. It only goes up when you actually refurbish."
+    ],
+    [
+     "Auch Ausbauten, Rooten und zweite Spiele kosten auf alten Handys immer gleich viel, egal wie gut du verdienst.",
+     "Upgrades, rooting and second games on old phones also keep their price, however much you earn."
+    ],
+    [
+     "Ein Stern bringt einem alten Handy etwas weniger Lohn als bisher. Mehr als dein neuestes zahlt es so nicht mehr. Die 5 % auf allen Handys bleiben.",
+     "A star now adds a bit less pay to an old phone, so it no longer pays more than your newest one. The 5% on all phones stay."
+    ]
+   ]
+  },
   {
    "v": "0.13",
    "items": [
@@ -13,8 +30,8 @@
      "One account for all phones. What you earn on one, you can spend on any. The money from all your phones is already in it."
     ],
     [
-     "Alte Handys lohnen sich wieder: Verdient dein neuestes mehr, steigen dort Lohn und Preise mit.",
-     "Old phones are worth playing again: when your newest one earns more, their pay and prices go up too."
+     "Alte Handys lohnen sich wieder: Verdient dein neuestes mehr, steigt dort auch der Lohn.",
+     "Old phones are worth playing again: when your newest one earns more, they pay more too."
     ],
     [
      "Das nächste Handy kaufst du jetzt von jedem alten aus, ohne Raten. Schon bezahlte Raten machen es billiger.",
