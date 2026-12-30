@@ -228,6 +228,7 @@ if OLD:  # the friend's case: a save from the older app, then the new one straig
     begin(p)
     p.js("""(() => { const m = zone.META, a = m.phones[1]; Object.assign(a, { cash: 77, won: true, rounds: 31 }); Object.assign(a.up, { pay: 5, holes: 2, lives: 1 }); a.idle.ring = 3;
       zone.toPhone(2); Object.assign(m.phones[2], { cash: 26000, total: 60000, rounds: 19, loop: [1, 1, 0] }); m.phones[2].seen.start = 1; Object.assign(m.phones[2].up, { pay: 12, map1: 1, map2: 1 }); /* stuck in the tax office, with enough money */ m.phone = 2; zone.save(); })()""")
+    could = p.js("(zone.META.phones[2].root === true) + ' ' + !!zone.canStop?.(zone.S)")
     time.sleep(3); old = json.loads(p.js('localStorage.getItem("nwa_zones_v2")')); open(f'{OUT}/save_old.json', 'w').write(json.dumps(old))
     print('info save of', version, json.dumps(old)[:1500], flush=True); shot('1a_old_app')
     if '--ads' in sys.argv: ads(p, 'old')
@@ -240,8 +241,9 @@ if OLD:  # the friend's case: a save from the older app, then the new one straig
             if f in ('cash', 'rounds', 'won', 'up', 'idle', 'done', 'best') and not kept(v, new['phones'].get(k, {}).get(f))]
     check('the save is complete after the update', not lost and new['phone'] == old['phone'] and new['started'], str(lost))
     small('news'); check('the patch notes open', p.js('zone.view') == 'news', p.js('zone.view'))
-    check('phones already in use count as rooted', p.js('Object.values(zone.META.phones).every(x => !x.rounds || x.root === true)') is True)
-    check('who was stuck can go on to the next phone', p.js('zone.canStop(zone.S)') is True)
+    first = p.js("(zone.META.phones[2].root === true) + ' ' + zone.canStop(zone.S)")
+    if version < '0.7': check('phones from before the patcher count as rooted, who was stuck can go on', first == 'true true', first)
+    else: check('root and price are as before', first == could, could + ' then ' + first)
     adb('shell', 'am', 'force-stop', APP); time.sleep(12)
     check('the page\'s own storage is gone', 'app_webview' not in adb('shell', f'run-as {APP} rm -rf app_webview; run-as {APP} ls'))
     p = start(); time.sleep(3); back = p.js('zone.META.phones')
