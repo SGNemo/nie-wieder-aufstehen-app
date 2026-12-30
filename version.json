@@ -1,10 +1,31 @@
 {
- "code": 11,
- "version": "0.11",
- "file": "nie-wieder-aufstehen-0.11.apk",
- "bytes": 6738119,
- "sha256": "0aac92e353a262ff8decfc867cd80c81f743197e3839d8929740c791d2426989",
+ "code": 12,
+ "version": "0.12",
+ "file": "nie-wieder-aufstehen-0.12.apk",
+ "bytes": 6738663,
+ "sha256": "989f3fd26739c2b077a98ea10a51583d7303e1bd09745d6de383f16fbeb11467",
  "news": [
+  {
+   "v": "0.12",
+   "items": [
+    [
+     "Alle Meldungen kommen jetzt oben, direkt unter dem Geld. Klein, kurz und immer nur eine.",
+     "All messages now appear at the top, right below your money. Small, short and one at a time."
+    ],
+    [
+     "Während einer Runde ist Ruhe. Der Wecker klingelt erst danach und hält nichts mehr an.",
+     "No interruptions during a round. The alarm waits until it’s over and no longer stops anything."
+    ],
+    [
+     "Snooze geht nebenbei: Tipp einfach da weiter, wo du hinwolltest.",
+     "Snoozing is automatic: just tap wherever you were headed."
+    ],
+    [
+     "SMS sind erst mal eine Zeile. Wer sie nicht lesen will, lässt sie liegen oder wischt sie weg.",
+     "Texts start out as a single line. Don’t want to read one? Leave it or swipe it away."
+    ]
+   ]
+  },
   {
    "v": "0.11",
    "items": [
