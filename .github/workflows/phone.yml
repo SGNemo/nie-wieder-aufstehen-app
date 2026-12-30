@@ -10,7 +10,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 34, gpu: swangle_indirect, run: "nie-wieder-aufstehen.apk shots old13.apk" }
+          - { api: 34, gpu: swangle_indirect, run: "nie-wieder-aufstehen.apk shots old14.apk" }
+          - { api: 36, gpu: lavapipe, run: "nie-wieder-aufstehen.apk shots old05.apk" }
+          - { api: 34, gpu: swangle_indirect, run: "self.apk shots allowed --self" }
+          - { api: 36, gpu: lavapipe, run: "self.apk shots asked --self" }
     steps:
       - uses: actions/checkout@v4
       - name: Allow the emulator to use KVM
