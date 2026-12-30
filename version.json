@@ -1,10 +1,31 @@
 {
- "code": 12,
- "version": "0.12",
- "file": "nie-wieder-aufstehen-0.12.apk",
- "bytes": 6738663,
- "sha256": "989f3fd26739c2b077a98ea10a51583d7303e1bd09745d6de383f16fbeb11467",
+ "code": 13,
+ "version": "0.13",
+ "file": "nie-wieder-aufstehen-0.13.apk",
+ "bytes": 6764383,
+ "sha256": "4cdca81fd92db30c647d19da6d17e82fe6d2cfd1dfb9fd9dff26cde7bfcd274a",
  "news": [
+  {
+   "v": "0.13",
+   "items": [
+    [
+     "Ein Konto für alle Handys. Was du auf einem verdienst, kannst du auf jedem ausgeben. Dein Geld von allen Handys liegt schon drauf.",
+     "One account for all phones. What you earn on one, you can spend on any. The money from all your phones is already in it."
+    ],
+    [
+     "Alte Handys lohnen sich wieder: Verdient dein neuestes mehr, steigen dort Lohn und Preise mit.",
+     "Old phones are worth playing again: when your newest one earns more, their pay and prices go up too."
+    ],
+    [
+     "Das nächste Handy kaufst du jetzt von jedem alten aus, ohne Raten. Schon bezahlte Raten machen es billiger.",
+     "You can now buy the next phone from any old one, no more payments. Payments you already made lower the price."
+    ],
+    [
+     "Aufwerten kostet mehr, dafür zahlt jeder Stern aufs gemeinsame Konto.",
+     "Refurbishing costs more, but every star now pays into the shared account."
+    ]
+   ]
+  },
   {
    "v": "0.12",
    "items": [
