@@ -229,6 +229,7 @@ if OLD:  # the friend's case: a save from the older app, then the new one straig
     p.js("""(() => { const m = zone.META, a = m.phones[1]; Object.assign(a, { cash: 77, won: true, rounds: 31 }); Object.assign(a.up, { pay: 5, holes: 2, lives: 1 }); a.idle.ring = 3;
       zone.toPhone(2); Object.assign(m.phones[2], { cash: 26000, total: 60000, rounds: 19, loop: [1, 1, 0] }); m.phones[2].seen.start = 1; Object.assign(m.phones[2].up, { pay: 12, map1: 1, map2: 1 }); /* stuck in the tax office, with enough money */ m.phone = 2; zone.save(); })()""")
     could = p.js("(zone.META.phones[2].root === true) + ' ' + !!zone.canStop?.(zone.S)")
+    price = p.js('zone.goalOf?.() ?? null')  # of the next phone, asked on the started phone 2
     time.sleep(3); old = json.loads(p.js('localStorage.getItem("nwa_zones_v2")')); open(f'{OUT}/save_old.json', 'w').write(json.dumps(old))
     print('info save of', version, json.dumps(old)[:1500], flush=True); shot('1a_old_app')
     if '--ads' in sys.argv: ads(p, 'old')
@@ -249,6 +250,8 @@ if OLD:  # the friend's case: a save from the older app, then the new one straig
     first = p.js("(zone.META.phones[2].root === true) + ' ' + zone.canStop(zone.S)")
     if [int(x) for x in re.findall(r'\d+', version)] < [0, 7]: check('phones from before the patcher count as rooted, who was stuck can go on', first == 'true true', first)
     else: check('root is as before and whoever could stop the alarm still can', first == could or first == could.replace('false', 'true') and first.split()[0] == could.split()[0], could + ' then ' + first)
+    if [int(x) for x in re.findall(r'\d+', version)] >= [0, 14]:
+        now_price = p.js('zone.goalOf()'); check('the next phone costs the same as before on a started phone', price is not None and abs(now_price - price) <= price * 1e-9, f'{price} then {now_price}')
     adb('shell', 'am', 'force-stop', APP); time.sleep(12)
     check('the page\'s own storage is gone', 'app_webview' not in adb('shell', f'run-as {APP} rm -rf app_webview; run-as {APP} ls'))
     p = start(); time.sleep(3); back = p.js('zone.META.phones')
